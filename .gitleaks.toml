@@ -1,0 +1,67 @@
+# Gitleaks 配置
+# 文档: https://github.com/gitleaks/gitleaks
+
+title = "k8s-knowledge 自定义敏感信息扫描规则"
+
+[extend]
+# 继承 gitleaks 内置的默认规则（包含 AWS/GCP/Azure/GitHub Token 等几十种）
+useDefault = true
+
+# ======= 全局允许列表（白名单）=======
+[allowlist]
+description = "允许列表：示例值、文档常见占位符"
+paths = [
+    '''PROGRESS\.md''',        # 进度文件不扫
+    '''\.git/.*''',            # 不扫 git 内部
+]
+regexes = [
+    # 示例/占位符邮箱
+    '''[a-zA-Z0-9._%+-]+@example\.com''',
+    # 本地内网 IP
+    '''192\.168\.\d+\.\d+''',
+    '''10\.\d+\.\d+\.\d+''',
+    '''172\.(1[6-9]|2\d|3[01])\.\d+\.\d+''',
+    # 占位符密码
+    '''mysecretpassword123''',
+    '''changeme''',
+    '''password123''',
+    '''your[_-]?password''',
+    # 示例 token
+    '''your[_-]?token[_-]?here''',
+    '''xxx+''',
+    # base64 编码的示例值
+    '''bXlzZWNyZXRwYXNzd29yZDEyMw==''',
+    # k8s 默认 token 占位符
+    '''eyJhbGciOiJSUzI1NiIs[a-zA-Z0-9._-]+''',
+]
+
+# ======= 自定义规则 =======
+[[rules]]
+id = "k8s-service-account-token"
+description = "K8s Service Account Token（JWT 格式）"
+regex = '''eyJ[a-zA-Z0-9_-]{10,}\.eyJ[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}'''
+tags = ["k8s", "token"]
+
+[[rules]]
+id = "kubeconfig-client-certificate-data"
+description = "kubeconfig 里的客户端证书数据"
+regex = '''client-certificate-data:\s*[a-zA-Z0-9+/=]{100,}'''
+tags = ["k8s", "kubeconfig"]
+
+[[rules]]
+id = "kubeconfig-client-key-data"
+description = "kubeconfig 里的客户端私钥数据"
+regex = '''client-key-data:\s*[a-zA-Z0-9+/=]{100,}'''
+tags = ["k8s", "kubeconfig", "key"]
+
+[[rules]]
+id = "chinese-plaintext-password"
+description = "中文注释里的明文密码"
+regex = '''密码[是为：:]\s*([a-zA-Z0-9!@#$%^&*]{8,})'''
+tags = ["password", "chinese"]
+
+[[rules]]
+id = "docker-hub-token"
+description = "Docker Hub Personal Access Token（格式 dckr_pat_xxx）"
+regex = '''dckr_pat_[a-zA-Z0-9_-]{27,}'''
+tags = ["docker", "token"]
