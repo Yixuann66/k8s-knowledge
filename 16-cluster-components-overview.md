@@ -517,7 +517,7 @@ sudo systemctl restart kubelet
 ## 导航
 
 ⬅️ 上一篇：[15 多服务微服务架构实战](15-multi-service-architecture.md)
-➡️ 下一篇：（已是最后一篇）回到 [README 总入口](README.md) 或 [01 学习路线图](01-learning-path.md) 复盘
+➡️ 下一篇：[17 gRPC 深入：特性与 Stream](17-grpc-deep-dive.md)
 
 📚 相关文档：
 - [02 集群资源全景](02-k8s-resources-and-cluster-overview.md) — 资源类型基础视角

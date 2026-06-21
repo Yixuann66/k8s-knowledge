@@ -103,6 +103,7 @@
 |------|------|------|----------|------|
 | 15 | 多服务架构实战 | ★★★★ | gRPC 服务间调用、服务发现、优雅降级 | [15-multi-service-architecture.md](15-multi-service-architecture.md) |
 | 16 | 集群组件全景图 | ★★★ | 三大层次（K8s/Istio/可观测）、资源占用 | [16-cluster-components-overview.md](16-cluster-components-overview.md) |
+| 17 | gRPC 深入：特性与 Stream | ★★★ | gRPC 四种调用模式、Stream 流式通信、Istio vs Mesher | [17-grpc-deep-dive.md](17-grpc-deep-dive.md) |
 
 ---
 
@@ -126,6 +127,8 @@
 | Kiali 拓扑图怎么看 | [13 Kiali 可观测性](13-kiali-and-observability.md) |
 | user-service 怎么调 order-service | [15 多服务架构实战](15-multi-service-architecture.md) |
 | 整个集群到底跑了哪些东西 | [16 集群组件全景图](16-cluster-components-overview.md) |
+| gRPC 比 REST 快在哪 / Stream 是什么 | [17 gRPC 深入](17-grpc-deep-dive.md) |
+| Istio 和企业用的 Mesher 有什么关系 | [17 gRPC 深入](17-grpc-deep-dive.md) |
 
 ---
 
